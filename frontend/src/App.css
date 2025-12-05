@@ -1,0 +1,45 @@
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Delete Confirmation */
+.delete-confirm {
+    text-align: center;
+}
+
+.delete-confirm p {
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.delete-confirm strong {
+    color: var(--text-primary);
+}
+
+.delete-warning {
+    color: var(--danger) !important;
+    font-size: 14px;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.delete-actions .btn {
+    flex: 1;
+}
