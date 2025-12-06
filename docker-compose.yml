@@ -6,6 +6,8 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
     container_name: flask_crud_app
     ports:
       - "5002:5002"
@@ -14,6 +16,7 @@ services:
       - DB_USER=root
       - DB_PASSWORD=root
       - DB_NAME=python_db
+      - OLLAMA_HOST=http://ollama:11434
     depends_on:
       mysql:
         condition: service_healthy
@@ -26,6 +29,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
     container_name: react_frontend
     ports:
       - "3000:80"
@@ -74,6 +80,18 @@ services:
       - crud_network
     restart: unless-stopped
 
+  # Ollama LLM Service
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_llm
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - crud_network
+    restart: unless-stopped
+
 # Shared Network
 networks:
   crud_network:
@@ -82,3 +100,4 @@ networks:
 # Persistent Volume for MySQL data
 volumes:
   mysql_data:
+  ollama_data:

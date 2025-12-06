@@ -5,6 +5,7 @@ from mysql.connector import Error
 from datetime import datetime
 import os
 from dotenv import load_dotenv
+import ollama
 
 load_dotenv()
 
@@ -314,6 +315,51 @@ def internal_error(error):
         'status': 'error',
         'message': 'Internal server error'
     }), 500
+
+# Chat Endpoint
+@app.route('/chat', methods=['POST'])
+def chat():
+    data = request.json
+    message = data.get('message')
+    model = data.get('model', 'llama3.2:1b')
+    
+    if not message:
+        return jsonify({'error': 'Message is required'}), 400
+
+    try:
+        # System prompt with project context
+        system_prompt = """
+        You are an AI assistant for a User Management CRUD App. 
+        Here is the project context:
+        
+        Database Schema (MySQL):
+        - Table 'users': id (INT), name (VARCHAR), email (VARCHAR), age (INT), created_at (TIMESTAMP)
+
+        API Endpoints:
+        1. GET /api/users - List all users
+        2. GET /api/users/<id> - Get user details
+        3. POST /api/users - Create user. Body: {"name": "...", "email": "...", "age": 123}
+        4. PUT /api/users/<id> - Update user. Body: {"name": "...", "email": "...", "age": 123}
+        5. DELETE /api/users/<id> - Delete user
+        
+        When asked how to perform actions, use these specific endpoints and JSON structures.
+        """
+
+        # Use the OLLAMA_HOST environment variable if set
+        client = ollama.Client(host=os.getenv('OLLAMA_HOST', 'http://ollama:11434'))
+        response = client.chat(model=model, messages=[
+            {
+                'role': 'system',
+                'content': system_prompt,
+            },
+            {
+                'role': 'user',
+                'content': message,
+            },
+        ])
+        return jsonify({'response': response['message']['content']})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
     init_db()
