@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-// Use relative URL - nginx will proxy to backend
-const API_BASE_URL = '/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5002/api';
 
 const api = axios.create({
     baseURL: API_BASE_URL,
@@ -10,40 +9,26 @@ const api = axios.create({
     },
 });
 
-// Health check
-export const checkHealth = async () => {
-    const response = await api.get('/health');
-    return response.data;
-};
+// Request interceptor for logging
+api.interceptors.request.use(
+    (config) => {
+        console.log(`[API Request] ${config.method?.toUpperCase()} ${config.url}`);
+        return config;
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
 
-// Get all users
-export const getUsers = async () => {
-    const response = await api.get('/users');
-    return response.data;
-};
-
-// Get single user
-export const getUser = async (id) => {
-    const response = await api.get(`/users/${id}`);
-    return response.data;
-};
-
-// Create new user
-export const createUser = async (userData) => {
-    const response = await api.post('/users', userData);
-    return response.data;
-};
-
-// Update user
-export const updateUser = async (id, userData) => {
-    const response = await api.put(`/users/${id}`, userData);
-    return response.data;
-};
-
-// Delete user
-export const deleteUser = async (id) => {
-    const response = await api.delete(`/users/${id}`);
-    return response.data;
-};
+// Response interceptor for error handling
+api.interceptors.response.use(
+    (response) => {
+        return response;
+    },
+    (error) => {
+        console.error('[API Error]', error.response?.data || error.message);
+        return Promise.reject(error);
+    }
+);
 
 export default api;
