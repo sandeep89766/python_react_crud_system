@@ -1,13 +1,13 @@
 .chat-message {
     display: flex;
-    margin-bottom: 1rem;
-    animation: slideIn 0.3s ease-out;
+    margin-bottom: 1.25rem;
+    animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes slideIn {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(15px);
     }
 
     to {
@@ -25,39 +25,49 @@
 }
 
 .message-content {
-    max-width: 70%;
-    padding: 0.75rem 1rem;
-    border-radius: 1rem;
+    max-width: 75%;
+    padding: 1rem 1.25rem;
+    border-radius: 18px;
     position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.message-content:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
 }
 
 .user-message .message-content {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
-    border-bottom-right-radius: 0.25rem;
+    border-bottom-right-radius: 6px;
 }
 
 .ai-message .message-content {
-    background: #f1f3f5;
-    color: #1a1a1a;
-    border-bottom-left-radius: 0.25rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    color: #1e293b;
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    border-bottom-left-radius: 6px;
 }
 
 .error-message .message-content {
-    background: #ffe5e5;
-    color: #c92a2a;
-    border: 1px solid #ffc9c9;
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+    border: 1px solid #fca5a5;
 }
 
 .message-text {
     font-size: 0.95rem;
-    line-height: 1.5;
+    line-height: 1.6;
     word-wrap: break-word;
+    white-space: pre-wrap;
 }
 
 .message-timestamp {
     font-size: 0.7rem;
-    opacity: 0.7;
-    margin-top: 0.25rem;
+    opacity: 0.75;
+    margin-top: 0.4rem;
     text-align: right;
+    font-weight: 500;
 }

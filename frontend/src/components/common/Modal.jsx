@@ -1,7 +1,6 @@
 import './Modal.css';
 
-function Modal({ isOpen, onClose, title, children }) {
-    if (!isOpen) return null;
+function Modal({ onClose, title, children }) {
 
     const handleOverlayClick = (e) => {
         if (e.target === e.currentTarget) {
